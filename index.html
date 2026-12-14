@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DropTrakr — Never miss a price drop</title>
+    <meta
+      name="description"
+      content="DropTrakr tracks product prices by name or URL, alerts you the moment they hit your target, and tells you when to buy with AI price-trend advice."
+    />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --emerald: #059669;
+        --emerald-dark: #047857;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --card: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        border-bottom: 1px solid var(--line);
+        background: rgba(248, 250, 252, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 72px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .brand span em {
+        color: var(--emerald);
+        font-style: normal;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--emerald);
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 14px;
+        box-shadow: 0 10px 24px -12px rgba(5, 150, 105, 0.9);
+      }
+
+      .btn-primary:hover {
+        background: var(--emerald-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-lg {
+        padding: 16px 30px;
+        font-size: 16px;
+        border-radius: 14px;
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        padding: 16px 26px;
+        font-size: 16px;
+        border-radius: 14px;
+      }
+
+      .btn-ghost:hover {
+        border-color: #cbd5e1;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 84px 0 72px;
+        text-align: center;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #a7f3d0;
+        background: #ecfdf5;
+        color: var(--emerald-dark);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 999px;
+        letter-spacing: 0.01em;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald);
+      }
+
+      h1 {
+        font-size: clamp(38px, 6vw, 66px);
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+        margin: 22px 0 0;
+        font-weight: 800;
+      }
+
+      h1 em {
+        font-style: normal;
+        color: var(--emerald);
+      }
+
+      .lede {
+        max-width: 620px;
+        margin: 20px auto 0;
+        font-size: clamp(16px, 2vw, 19px);
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 34px;
+      }
+
+      .cta-note {
+        margin-top: 16px;
+        font-size: 13px;
+        color: #94a3b8;
+      }
+
+      /* Features */
+      section.features {
+        padding: 88px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: clamp(26px, 3.6vw, 38px);
+        letter-spacing: -0.03em;
+        margin: 0;
+        font-weight: 800;
+      }
+
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 12px auto 0;
+        max-width: 560px;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 42px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+      }
+
+      .card .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #ecfdf5;
+        color: var(--emerald-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 42px;
+      }
+
+      .step {
+        border: 1px dashed #cbd5e1;
+        border-radius: 20px;
+        padding: 22px;
+        background: #fff;
+      }
+
+      .step b {
+        display: inline-flex;
+        width: 26px;
+        height: 26px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+
+      .step h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+
+      .step p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* Final CTA */
+      .final {
+        padding: 20px 0 96px;
+      }
+
+      .final-inner {
+        background: #0f172a;
+        color: #f8fafc;
+        border-radius: 28px;
+        padding: clamp(32px, 6vw, 62px);
+        text-align: center;
+        background-image: radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.35), transparent 55%);
+      }
+
+      .final-inner h2 {
+        margin: 0;
+        font-size: clamp(26px, 4vw, 42px);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .final-inner p {
+        color: #cbd5e1;
+        max-width: 520px;
+        margin: 14px auto 0;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0 40px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .footer-inner a {
+        text-decoration: none;
+      }
+
+      .footer-inner a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/welcome">
+          <img src="logo.png" alt="DropTrakr logo" />
+          <span>Drop<em>Trakr</em></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <a class="btn btn-primary" href="/" data-app-link>Open app</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <span class="pill"><span class="dot"></span> Live price tracking</span>
+        <h1>Never pay full price<br /><em>again</em>.</h1>
+        <p class="lede">
+          DropTrakr watches the products you want across the stores you shop, alerts you the moment
+          the price hits your target, and tells you when it is actually worth buying.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="/" data-app-link>Launch DropTrakr</a>
+          <a class="btn btn-ghost" href="#features">See how it works</a>
+        </div>
+        <p class="cta-note">Free to start · No card required · Works on mobile and desktop</p>
+      </section>
+
+      <section class="wrap features" id="features">
+        <h2 class="section-title">Price drops, without the checking</h2>
+        <p class="section-sub">
+          Add a product once and DropTrakr keeps the watch — across retailers, currencies and
+          restocks.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🔗</div>
+            <h3>Track by name or link</h3>
+            <p>Paste a product URL or type what you want. DropTrakr pulls in the title, store and price.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🎯</div>
+            <h3>Target price alerts</h3>
+            <p>Set what you are willing to pay. We watch the live price and ping you the moment it drops to it.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🤖</div>
+            <h3>AI buy advice</h3>
+            <p>Trend history and a recommendation on whether to buy now or hold out for a deeper cut.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🔎</div>
+            <h3>Search every store</h3>
+            <p>Search the catalog by product name or barcode across Amazon, Target, Argos and more to find the best live price.</p>
+          </div>
+          <div class="card">
+            <div class="icon">💱</div>
+            <h3>Multi-currency</h3>
+            <p>Shop in pounds, dollars, euros and more — everything converts into the currency you prefer.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🔔</div>
+            <h3>Alerts that follow you</h3>
+            <p>Your watchlist, targets and alerts stay in sync on every device you sign in from.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="how" style="padding-bottom: 88px">
+        <h2 class="section-title">Up and running in a minute</h2>
+        <p class="section-sub">Three steps between you and your first price drop.</p>
+        <div class="steps">
+          <div class="step">
+            <b>1</b>
+            <h3>Create your free account</h3>
+            <p>Sign up with an email and password — you are signed straight in, no confirmation link to hunt for.</p>
+          </div>
+          <div class="step">
+            <b>2</b>
+            <h3>Add what you are watching</h3>
+            <p>Search the catalog or paste a product link, then set the price you would happily pay.</p>
+          </div>
+          <div class="step">
+            <b>3</b>
+            <h3>Get the alert</h3>
+            <p>DropTrakr checks the price for you and notifies you the instant your target is reached.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap final" id="pricing">
+        <div class="final-inner">
+          <h2>Start tracking your first product</h2>
+          <p>
+            Free plan with a full-price watchlist and alerts. Upgrade any time for unlimited tracking
+            and priority price checks.
+          </p>
+          <div class="cta-row" style="margin-top: 26px">
+            <a class="btn btn-primary btn-lg" href="/" data-app-link>Open DropTrakr</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> DropTrakr. Real-time price tracking &amp; alerts.</span>
+        <span>
+          <a href="#features">Features</a> ·
+          <a href="#how">How it works</a> ·
+          <a href="/" data-app-link>Open app</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Where the "open the app" buttons point. Served from the app itself, they
+      // stay on the same origin (" / "). On a separately hosted landing page they
+      // fall back to the app's own address.
+      var APP_URL = '';
+      if (!APP_URL) {
+        APP_URL = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1
+          ? '/'
+          : 'http://localhost:3000/';
+      }
+
+      // Open the app in its own app-style window (a web view rather than a
+      // full browser tab), sized like a phone screen and centred on the display.
+      var APP_WINDOW_NAME = 'droptrakr-app';
+      function appWindowFeatures() {
+        var width = Math.min(460, Math.max(360, Math.round(window.screen.availWidth * 0.4)));
+        var height = Math.min(window.screen.availHeight - 80, 940);
+        var left = Math.round((window.screen.availWidth - width) / 2) + (window.screenX || 0);
+        var top = Math.round((window.screen.availHeight - height) / 2) + (window.screenY || 0);
+        return 'popup=yes,width=' + width + ',height=' + height + ',left=' + left + ',top=' + top +
+          ',menubar=no,toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes';
+      }
+
+      document.querySelectorAll('[data-app-link]').forEach(function (el) {
+        el.setAttribute('href', APP_URL);
+        el.addEventListener('click', function (event) {
+          // Leave modified clicks (new tab, new window, download) to the browser.
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+            return;
+          }
+          event.preventDefault();
+          var appWindow = window.open(APP_URL, APP_WINDOW_NAME, appWindowFeatures());
+          if (!appWindow) {
+            // Popup blocked — fall back to navigating this tab.
+            window.location.href = APP_URL;
+          } else {
+            appWindow.focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
