@@ -25,20 +25,19 @@ Four buttons carry `data-app-link`. The small script at the end of `index.html`
 sets where they point:
 
 ```js
-var APP_URL = '';
-if (!APP_URL) {
-  APP_URL = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1
-    ? '/'
-    : 'http://localhost:3000/';
-}
+var APP_URL = 'https://droptrakr-app-0jjk8n.freebuff.site/';
 ```
 
-- Served by the app itself, the buttons stay on the same address (`/`).
-- On a separately hosted copy they fall back to `http://localhost:3000/`, which
-  only works on the machine that runs the app.
+They open the public copy of the app in a small app-style window. If the app
+moves to a new address, change `APP_URL` in `index.html`.
 
-To share the page with other people, set `APP_URL` to the public address of the
-app. Until the app has one, the buttons cannot open it for visitors.
+## Live app
+
+https://droptrakr-app-0jjk8n.freebuff.site
+
+The public copy is the built app served as static files. Server-only routes
+(Stripe checkout and the AI price advisor) are not part of it, so those
+features do not work there. Browsing and Supabase sign-in do work.
 
 ## Files
 

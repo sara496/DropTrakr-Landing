@@ -498,15 +498,8 @@
     <script>
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Where the "open the app" buttons point. Served from the app itself, they
-      // stay on the same origin (" / "). On a separately hosted landing page they
-      // fall back to the app's own address.
-      var APP_URL = '';
-      if (!APP_URL) {
-        APP_URL = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1
-          ? '/'
-          : 'http://localhost:3000/';
-      }
+      // Where the "open the app" buttons point: the public copy of the app.
+      var APP_URL = 'https://droptrakr-app-0jjk8n.freebuff.site/';
 
       // Open the app in its own app-style window (a web view rather than a
       // full browser tab), sized like a phone screen and centred on the display.
